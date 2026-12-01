@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMM Reseller Profit Calculator | Streamliftsmm</title>
+<meta name="description" content="Estimate SMM reseller revenue, costs, net profit, margin and break-even orders.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="https://streamliftsmm.com">Streamliftsmm</a><a href="engagement-rate-calculator.html">Engagement rate</a><a href="reseller-profit-calculator.html">Reseller profit</a><a href="api-docs.html">API docs</a></nav>
+<h1>SMM reseller profit calculator</h1><p>Estimate monthly profit. Prices are per 1,000 units, in one currency.</p><form class="card grid" id="form" onsubmit="return false"><label>Your cost per 1,000<input id="cost" type="number" min="0" step="any" inputmode="decimal" value="0.9"></label><label>Your selling price per 1,000<input id="price" type="number" min="0" step="any" inputmode="decimal" value="1.5"></label><label>Average units per order<input id="quantity" type="number" min="0" step="any" inputmode="decimal" value="1000"></label><label>Orders per month<input id="orders" type="number" min="0" step="any" inputmode="decimal" value="200"></label><label>Payment fees (%)<input id="feePct" type="number" min="0" step="any" inputmode="decimal" value="5"></label><label>Fixed monthly costs<input id="fixed" type="number" min="0" step="any" inputmode="decimal" value="30"></label></form>
+<div class="card"><output id="out" aria-live="polite"></output></div>
+<noscript>This calculator needs JavaScript.</noscript>
+<script src="calc.js"></script>
+<script>
+const num = (id) => { const v = document.getElementById(id).value; return v === '' ? 0 : Number(v); };
+const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function run() {
+  const r = calc.profit(Object.fromEntries(['cost','price','quantity','orders','feePct','fixed'].map((i) => [i, num(i)])));
+  document.getElementById('out').textContent = r ? [
+    `Revenue: ${fmt(r.revenue)}`, `Service cost: ${fmt(r.serviceCost)}`, `Payment fees: ${fmt(r.fees)}`,
+    `Net profit: ${fmt(r.net)}`, `Net margin: ${r.margin === null ? 'not available' : fmt(r.margin) + '%'}`,
+    `Break-even orders per month: ${r.breakEven === null ? 'never at these prices' : r.breakEven}`].join('\n') : 'Enter numbers of 0 or more (fees up to 100%).';
+}
+document.getElementById('form').addEventListener('input', run); run();
+</script><h2>What is not included</h2><p>Taxes, refunds, partial orders, chargebacks and your time. This is an estimate, not a promise of earnings.</p>
+</main>
+</body>
+</html>

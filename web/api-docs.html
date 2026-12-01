@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Documentation v2 | Streamliftsmm</title>
+<meta name="description" content="Streamliftsmm API v2: services, orders, status, refill, cancel and balance, with examples.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="https://streamliftsmm.com">Streamliftsmm</a><a href="engagement-rate-calculator.html">Engagement rate</a><a href="reseller-profit-calculator.html">Reseller profit</a><a href="api-docs.html">API docs</a></nav>
+<h1>Streamliftsmm API v2</h1>
+<p><strong>Endpoint:</strong> <code>https://streamliftsmm.com/api/v2</code><br><strong>Method:</strong> <code>POST</code>, <code>application/x-www-form-urlencoded</code><br><strong>Authentication:</strong> <code>key</code> parameter. Keep it on your server, never in browser or app code.</p>
+<h2>Errors</h2>
+<p>Errors come back with <strong>HTTP 200</strong> and <code>{"error": "message"}</code>, so check the body, not only the status code.<br>Batch calls can also return an error for a single item.</p>
+<h2>Services list</h2>
+<p>Parameters: <code>key</code>, <code>action=services</code></p>
+<pre><code>[{"service":1,"name":"Followers","type":"Default","category":"Instagram","rate":"0.9000","min":"50","max":"10000","refill":true,"cancel":false}]</code></pre>
+<h2>Add order</h2>
+<p>Parameters: <code>key</code>, <code>action=add</code>, <code>service</code>, <code>link</code>, <code>quantity</code>.<br>For Custom Comments services, send <code>comments</code> (one per line) instead of <code>quantity</code>.</p>
+<pre><code>{"order": 23501}</code></pre>
+<h2>Order status</h2>
+<p>Parameters: <code>key</code>, <code>action=status</code>, <code>order</code></p>
+<pre><code>{"charge":"0.2780","start_count":"3572","status":"Partial","remains":"157","currency":"USD"}</code></pre>
+<h2>Multiple orders status</h2>
+<p>Parameters: <code>key</code>, <code>action=status</code>, <code>orders=1,10,100</code> (up to 100)</p>
+<pre><code>{"1":{"charge":"0.2780","start_count":"3572","status":"Partial","remains":"157","currency":"USD"},"10":{"error":"Incorrect order ID"}}</code></pre>
+<h2>Create refill</h2>
+<p>Parameters: <code>key</code>, <code>action=refill</code>, <code>order</code></p>
+<pre><code>{"refill": 1}</code></pre>
+<h2>Refill status</h2>
+<p>Parameters: <code>key</code>, <code>action=refill_status</code>, <code>refill</code></p>
+<pre><code>{"status": "Completed"}</code></pre>
+<h2>Cancel orders</h2>
+<p>Parameters: <code>key</code>, <code>action=cancel</code>, <code>orders=9,10</code> (up to 100)</p>
+<pre><code>[{"order":9,"cancel":2},{"order":10,"cancel":{"error":"Cancel is not available for this service."}}]</code></pre>
+<h2>User balance</h2>
+<p>Parameters: <code>key</code>, <code>action=balance</code></p>
+<pre><code>{"balance":"100.8429","currency":"USD"}</code></pre>
+<h2>curl</h2>
+<pre><code>curl -X POST https://streamliftsmm.com/api/v2 --data-urlencode "key=$SMM_API_KEY" -d action=balance</code></pre>
+<h2>PHP</h2>
+<pre><code>$response = file_get_contents('https://streamliftsmm.com/api/v2', false, stream_context_create(['http' =&gt; [
+    'method'  =&gt; 'POST',
+    'header'  =&gt; 'Content-type: application/x-www-form-urlencoded',
+    'content' =&gt; http_build_query(['key' =&gt; 'YOUR_KEY', 'action' =&gt; 'balance']),
+]]));
+print_r(json_decode($response, true));</code></pre>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Engagement Rate Calculator | Streamliftsmm</title>
+<meta name="description" content="Calculate engagement rate by followers or by views from likes, comments, shares and saves.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="https://streamliftsmm.com">Streamliftsmm</a><a href="engagement-rate-calculator.html">Engagement rate</a><a href="reseller-profit-calculator.html">Reseller profit</a><a href="api-docs.html">API docs</a></nav>
+<h1>Engagement rate calculator</h1><p>Enter the numbers for one post. Nothing is sent anywhere.</p><form class="card grid" id="form" onsubmit="return false"><label>Followers<input id="followers" type="number" min="0" step="any" inputmode="decimal" value="10000"></label><label>Likes<input id="likes" type="number" min="0" step="any" inputmode="decimal" value="350"></label><label>Comments<input id="comments" type="number" min="0" step="any" inputmode="decimal" value="25"></label><label>Shares<input id="shares" type="number" min="0" step="any" inputmode="decimal" value="15"></label><label>Saves<input id="saves" type="number" min="0" step="any" inputmode="decimal" value="10"></label><label>Views (optional)<input id="views" type="number" min="0" step="any" inputmode="decimal" value="8000"></label></form>
+<div class="card"><output id="out" aria-live="polite"></output></div>
+<noscript>This calculator needs JavaScript.</noscript>
+<script src="calc.js"></script>
+<script>
+const num = (id) => { const v = document.getElementById(id).value; return v === '' ? 0 : Number(v); };
+const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function run() {
+  const r = calc.engagement(Object.fromEntries(['followers','likes','comments','shares','saves','views'].map((i) => [i, num(i)])));
+  const pct = (x) => x === null ? 'not available' : fmt(x) + '%';
+  document.getElementById('out').textContent = r ? `By followers: ${pct(r.byFollowers)}\nBy views: ${pct(r.byViews)}\nTotal engagements: ${r.total.toLocaleString('en-US')}` : 'Enter numbers of 0 or more.';
+}
+document.getElementById('form').addEventListener('input', run); run();
+</script><h2>How it is calculated</h2>
+<p><strong>By followers:</strong> (likes + comments + shares + saves) ÷ followers × 100.<br><strong>By views:</strong> the same total ÷ views × 100.</p>
+<p>Compare posts using the same method. Rates from different formulas or platforms are not directly comparable.</p>
+</main>
+</body>
+</html>
